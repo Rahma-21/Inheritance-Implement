@@ -12,6 +12,9 @@
 // false
 // 69
 
+const FEE = 1; 
+// we can use static  FEE =1
+
 class Account {
   protected money = 0;
 
@@ -34,6 +37,13 @@ class Account {
 }
 
 // Write the class CheckingAccount here.
+class CheckingAccount extends Account{
+//  static FEE  = 1;
+  override withdraw(amount: number): boolean {
+    return super.withdraw(amount + FEE);
+  }
+
+}
 
 const account = new CheckingAccount();
 account.deposit(100);

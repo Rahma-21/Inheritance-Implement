@@ -23,7 +23,22 @@ class Vehicle {
 }
 
 // Write the classes Car and Bike here.
+class Car extends Vehicle {
+ 
+  override faster(): void {
+    (this.speed += 10) + 30;
+  }
+}
+class Bike extends Vehicle {
 
+  override faster(): void {
+    this.speed += 10;
+  }
+
+  override info(): string {
+    return super.info() + " (bike)"
+  }
+}
 const car = new Car("Opel");
 const bike = new Bike("Trek");
 
@@ -33,3 +48,12 @@ bike.faster();
 
 console.log(car.info());
 console.log(bike.info());
+
+// class Intern extends Employee {
+//     // constructor(name: string, salary: number){
+//     //     super(name, salary);
+//     // } it is okay to not use it
+    
+//     override pay(): number {
+//         return super.pay() / 2;
+//     }

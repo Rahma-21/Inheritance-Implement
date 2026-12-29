@@ -15,6 +15,25 @@ interface Shape {
 }
 
 // Write the classes Square and Circle here.
+class Square implements Shape{
+  name = "Square";
+
+  constructor(public side:number){}
+
+  area(): number {
+    return this.side * this.side; 
+  }
+}
+
+class Circle implements Shape{
+  name= "circle";
+
+  constructor(public radius: number){}
+
+  area(): number {
+    return  Math.PI * this.radius * this.radius;
+  }
+}
 
 const shapes: Shape[] = [new Square(3), new Circle(1)];
 

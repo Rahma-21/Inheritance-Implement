@@ -1,3 +1,4 @@
+
 // Task 1: animals
 // Two children change one method.
 //
@@ -24,6 +25,16 @@ class Animal {
 }
 
 // Write the classes Dog and Cat here.
+class Dog extends Animal {
+    override sound(): string {
+      return "Woof";
+    }
+}
+class Cat extends Animal {
+  override sound(): string {
+    return "Meow";
+  }
+}
 
 const animals: Animal[] = [new Dog("Rex"), new Cat("Tom"), new Animal("Bob")];
 

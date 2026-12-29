@@ -13,6 +13,33 @@
 // 4000
 
 // Write the classes Employee, Manager and Intern here.
+class Employee{
+    constructor(public name: string, protected salary: number){}
+
+    pay(): number{
+        return this.salary;
+    } 
+}
+
+class Manager extends Employee{
+    constructor(name: string, salary: number, protected bonus: number){
+        super(name, salary);
+    }
+
+    override pay(): number {
+        return super.pay() + this.bonus;
+    }
+}
+
+class Intern extends Employee {
+    // constructor(name: string, salary: number){
+    //     super(name, salary);
+    // } it is okay to not use it
+    
+    override pay(): number {
+        return super.pay() / 2;
+    }
+}
 
 const team: Employee[] = [new Employee("Max", 1000), new Manager("Ana", 2000, 500), new Intern("Ira", 1000)];
 
